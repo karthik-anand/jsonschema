@@ -1,0 +1,85 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.org/exampe.schema.json",
+    "title": "Example Schema",
+    "description": "Example schema",
+    "oneOf": [
+      { "$ref": "#/$defs/Visualization" },
+      { "$ref": "#/$defs/Layout" }
+    ],
+    "$defs": {
+      "Encoding": {
+        "type": "object",
+        "description": "Maps visual channels to field names in the data.",
+        "properties": {
+          "x": {
+            "type": "string",
+            "description": "Field to use on the x axis."
+          },
+          "y": {
+            "type": "string",
+            "description": "Field to use on the y axis."
+          },
+          "color": {
+            "type": "string",
+            "description": "Field to use for color encoding."
+          }
+        },
+        "additionalProperties": false
+      },
+  
+      "Visualization": {
+        "type": "object",
+        "description": "A single chart-like visualization.",
+        "properties": {
+          "type": {
+            "const": "visualization",
+            "description": "Discriminator, always 'visualization' for this type."
+          },
+          "mark": {
+            "type": "string",
+            "enum": ["bar", "line", "point", "area"],
+            "description": "The basic mark type used to draw the chart."
+          },
+          "encoding": {
+            "$ref": "#/$defs/Encoding"
+          }
+        },
+        "required": ["type", "mark", "encoding"],
+        "additionalProperties": false
+      },
+  
+      "Layout": {
+        "type": "object",
+        "description": "A container that arranges child visualizations or other layouts.",
+        "properties": {
+          "type": {
+            "const": "layout",
+            "description": "Discriminator, always 'layout' for this type."
+          },
+          "direction": {
+            "type": "string",
+            "enum": ["vertical", "horizontal"],
+            "description": "How children are stacked."
+          },
+          "gap": {
+            "type": "string",
+            "description": "Spacing between children (e.g. '8px', '1rem')."
+          },
+          "children": {
+            "type": "array",
+            "description": "Child nodes, each either a Visualization or a nested Layout.",
+            "items": {
+              "oneOf": [
+                { "$ref": "#/$defs/Visualization" },
+                { "$ref": "#/$defs/Layout" }
+              ]
+            },
+            "minItems": 1
+          }
+        },
+        "required": ["type", "direction", "gap", "children"],
+        "additionalProperties": false
+      }
+    }
+  }

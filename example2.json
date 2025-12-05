@@ -1,0 +1,41 @@
+{
+    "type": "layout",
+    "direction": "vertical",
+    "gap": "16px",
+    "children": [
+      {
+        "type": "visualization",
+        "mark": "line",
+        "encoding": {
+          "x": "a",
+          "y": "b",
+          "color": "c"
+        }
+      },
+      {
+        "type": "layout",
+        "direction": "horizontal",
+        "gap": "8px",
+        "children": [
+          {
+            "type": "visualization",
+            "mark": "point",
+            "encoding": {
+              "x": "d",
+              "y": "e",
+              "color": "f"
+            }
+          },
+          {
+            "type": "visualization",
+            "mark": "area",
+            "encoding": {
+              "x": "g",
+              "y": "h",
+              "color": "i"
+            }
+          }
+        ]
+      }
+    ]
+  }

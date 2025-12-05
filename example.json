@@ -1,0 +1,9 @@
+{
+    "type": "visualization",
+    "mark": "bar",
+    "encoding": {
+      "x": "a",
+      "y": "b",
+      "color": "c"
+    }
+  }
