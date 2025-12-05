@@ -15,7 +15,7 @@ function main() {
   const validate = ajv.compile(schema);
 
   const examples = [
-    { name: "example1.json", data: loadJson("example1.json") },
+    { name: "example.json", data: loadJson("example.json") },
     { name: "example2.json", data: loadJson("example2.json") }
   ];
 
